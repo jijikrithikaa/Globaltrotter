@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ocean Blue and Green Palette */
+  --color-primary: #006994; /* Ocean Blue */
+  --color-secondary: #2E8B57; /* Sea Green */
+  --color-accent: #40E0D0; /* Turquoise */
+  --color-background: #f0f8ff; /* AliceBlue - like light water */
+  --color-foreground: #00334e; /* Dark Blue Text */
+  
+  --color-card-bg: #ffffff;
+  --color-input-bg: #ffffff;
+  --color-border: #b0e0e6; /* PowderBlue */
+
+  --background: #f0f8ff;
+  --foreground: #00334e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card-bg: var(--color-card-bg);
+  --color-input-bg: var(--color-input-bg);
+  --color-border: var(--color-border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', sans-serif; /* User requested Poppins in history */
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }

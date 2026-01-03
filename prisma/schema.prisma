@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  reviews   Review[]
+  trips     Trip[]
+}
+
+model Trip {
+  id           String        @id @default(uuid())
+  fromLocation String        @default("Home")
+  toLocation   String
+  startDate    DateTime
+  endDate      DateTime
+  budget       Float
+  userId       String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  bookings     StayBooking[]
+  stops        Stop[]
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  placeName String
+  rating    Int
+  comment   String
+  userId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StayBooking {
+  id        String   @id @default(uuid())
+  stayName  String
+  stayImage String
+  cost      Float
+  tripId    String
+  createdAt DateTime @default(now())
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model Stop {
+  id          String     @id @default(uuid())
+  city        String
+  order       Int
+  description String?
+  tripId      String
+  activities  Activity[]
+  trip        Trip       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model Activity {
+  id       String @id @default(uuid())
+  name     String
+  cost     Float
+  category String @default("Sightseeing")
+  stopId   String
+  stop     Stop   @relation(fields: [stopId], references: [id], onDelete: Cascade)
+}
